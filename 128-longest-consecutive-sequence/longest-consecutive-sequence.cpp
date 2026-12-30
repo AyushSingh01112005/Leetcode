@@ -7,22 +7,19 @@ public:
             st.insert(nums[i]);
         }
 
-        int longest = 0;
-
-        for (auto it : st) {
-            if (st.find(it - 1) == st.end()) {
-                int cnt = 1;
-                int x = it;
-
+        int maxi = 0;
+        for (auto num : st) {
+            if (st.find(num - 1) == st.end()) {
+                int count = 1;
+                int x = num;
                 while (st.find(x + 1) != st.end()) {
+                    count++;
                     x++;
-                    cnt++;
                 }
 
-                longest = max(longest, cnt);
+                maxi = max(maxi, count);
             }
         }
-
-        return longest;
+        return maxi ; 
     }
 };
